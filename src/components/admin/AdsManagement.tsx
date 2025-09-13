@@ -290,7 +290,8 @@ const AdsManagement = () => {
                         <SelectItem value="stream-below-download">Stream - Below download button</SelectItem>
                         <SelectItem value="stream-below-copy">Stream - Below copy button</SelectItem>
                         <SelectItem value="stream-below-share">Stream - Below share button</SelectItem>
-                        <SelectItem value="stream-interstitial">Stream - Interstitial popup</SelectItem>
+                        <SelectItem value="stream-popup">Stream - Popup (injects to head)</SelectItem>
+                        <SelectItem value="stream-interstitial">Stream - Interstitial (with overlay)</SelectItem>
                         <SelectItem value="stream-vast">Stream - VAST video overlay</SelectItem>
                       </SelectContent>
                     </Select>

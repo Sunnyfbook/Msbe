@@ -79,12 +79,12 @@ const StreamPage: React.FC = () => {
 
   if (!fileId) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <h1 className="text-4xl font-bold text-foreground mb-4">Invalid Stream</h1>
-          <p className="text-muted-foreground mb-6">No video ID provided in the URL.</p>
+          <h1 className="text-4xl font-bold text-white mb-4">Invalid Stream</h1>
+          <p className="text-gray-300 mb-6">No video ID provided in the URL.</p>
           <Link to="/">
-            <Button className="hero-button">
+            <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
               <Home className="mr-2" size={20} />
               Back to Home
             </Button>
@@ -97,14 +97,14 @@ const StreamPage: React.FC = () => {
   // Security: Validate fileId to prevent injection attacks
   if (!validateFileId(fileId)) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <AlertTriangle className="mx-auto mb-4 text-destructive" size={64} />
-          <h1 className="text-4xl font-bold text-destructive mb-4">Security Warning</h1>
-          <p className="text-muted-foreground mb-2">The video ID contains invalid characters.</p>
-          <p className="text-muted-foreground mb-6">This could be a security threat and has been blocked.</p>
+          <AlertTriangle className="mx-auto mb-4 text-red-500" size={64} />
+          <h1 className="text-4xl font-bold text-red-500 mb-4">Security Warning</h1>
+          <p className="text-gray-300 mb-2">The video ID contains invalid characters.</p>
+          <p className="text-gray-300 mb-6">This could be a security threat and has been blocked.</p>
           <Link to="/">
-            <Button className="hero-button">
+            <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white">
               <Home className="mr-2" size={20} />
               Back to Home
             </Button>
@@ -115,20 +115,29 @@ const StreamPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      {/* Animated Background */}
+      <div className="fixed inset-0 overflow-hidden">
+        <div className="absolute -inset-10 opacity-50">
+          <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+          <div className="absolute top-3/4 right-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000"></div>
+          <div className="absolute bottom-1/4 left-1/3 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-4000"></div>
+        </div>
+      </div>
+
       {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
+      <header className="relative z-10 border-b border-white/10 bg-white/5 backdrop-blur-md sticky top-0">
         <div className="container mx-auto px-4 py-3 sm:py-4">
           <div className="flex items-center justify-center">
             <div className="flex items-center gap-2 sm:gap-3 max-w-full">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center flex-shrink-0">
                 <Play className="text-white" size={14} />
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent truncate">
+                <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-white truncate">
                   {siteSettings.site_title || 'StreamFlix Pro'}
                 </h1>
-                <p className="text-xs sm:text-sm text-muted-foreground hidden sm:block truncate">
+                <p className="text-xs sm:text-sm text-gray-300 hidden sm:block truncate">
                   {isLoading ? 'Loading...' : videoTitle || `Video ${fileId}`}
                 </p>
               </div>
@@ -138,7 +147,7 @@ const StreamPage: React.FC = () => {
       </header>
 
       {/* Video Player */}
-      <main className="container mx-auto px-4 py-4 sm:py-6 md:py-8">
+      <main className="relative z-10 container mx-auto px-4 py-4 sm:py-6 md:py-8">
         <VideoReactionsProvider videoId={fileId}>
           <div className="space-y-6">
             {/* Top of Player Ad */}
@@ -168,7 +177,7 @@ const StreamPage: React.FC = () => {
                       link.click();
                       document.body.removeChild(link);
                     }} 
-                    className="hero-button flex items-center justify-center gap-2"
+                    className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white flex items-center justify-center gap-2"
                   >
                     <Download size={18} />
                     <span>Download Video</span>
@@ -235,6 +244,9 @@ const StreamPage: React.FC = () => {
                 <AdDisplay placement="stream-below-share" />
               </div>
             </div>
+            
+            {/* Stream Popup Ad */}
+            <AdDisplay placement="stream-popup" />
             
             {/* Stream Interstitial Ad */}
             <AdDisplay placement="stream-interstitial" />

@@ -142,16 +142,9 @@ const AdDisplay: React.FC<AdDisplayProps> = ({ placement, className = '' }) => {
           
           setCurrentAd(ad);
           
-          // For popup/interstitial ads, show them after a delay
-          if ((ad.type === 'popup' || ad.type === 'interstitial') && ad.content.html && ad.content.html.trim()) {
-            console.log('Scheduling popup ad to show in 1 second');
-            setTimeout(() => {
-              setShowPopup(true);
-            }, 1000); // 1 second delay
-          } else {
-            console.log('Showing non-popup ad immediately');
-            setShowPopup(true);
-          }
+          // Show all ads immediately
+          console.log('Showing ad immediately');
+          setShowPopup(true);
         } else {
           console.log('No ads found for placement:', placement);
         }
@@ -204,20 +197,28 @@ const AdDisplay: React.FC<AdDisplayProps> = ({ placement, className = '' }) => {
       case 'interstitial':
         return (
           <div className="ad-overlay fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-            <div className="relative max-w-lg w-full max-h-[80vh] overflow-auto bg-white rounded-lg p-4">
-              {currentAd.content.html ? (
+            <div className="relative max-w-lg w-full max-h-[80vh] overflow-auto">
+              {currentAd.content.html && currentAd.content.html.trim() ? (
                 <ScriptAdRenderer 
                   html={currentAd.content.html}
                   className="w-full"
                 />
               ) : (
-                <p>No ad content available</p>
+                <div className="p-8 text-center text-gray-500 bg-white rounded-lg">
+                  <p className="text-sm">No ad content available</p>
+                  <p className="text-xs mt-2">Please add HTML content for this interstitial ad in admin panel</p>
+                  <p className="text-xs mt-1">Ad: {currentAd.name}</p>
+                </div>
               )}
               <button 
                 onClick={() => setCurrentAd(null)}
-                className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
+                className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-white/90 hover:bg-white text-gray-600 hover:text-gray-800 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-110"
+                title="Close ad"
               >
-                ✕
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
               </button>
             </div>
           </div>
