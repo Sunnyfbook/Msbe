@@ -64,6 +64,29 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/48947be0-b749-43ac-96fb-552a0543279e) and click on Share -> Publish.
 
+### Deploying to Cloudflare Pages
+
+To deploy to Cloudflare Pages:
+
+1. Push your code to a GitHub repository
+2. In the Cloudflare dashboard, create a new Pages project
+3. Connect your GitHub repository
+4. Configure the build settings:
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+5. Set environment variables:
+   - NODE_VERSION: 22
+6. Add project environment variables:
+   - VITE_SUPABASE_URL: Your Supabase URL
+   - VITE_SUPABASE_ANON_KEY: Your Supabase anon key
+7. Deploy!
+
+If you encounter issues with lockfile conflicts, try these solutions:
+- In Cloudflare Pages settings, set the package manager to `npm` instead of `bun`
+- Or remove the `--frozen-lockfile` flag by customizing the build command to `npm ci && npm run build`
+
+For custom deployments, you can also use the `npm run build:cf` command which is optimized for Cloudflare Pages.
+
 ## Can I connect a custom domain to my Lovable project?
 
 Yes, you can!
